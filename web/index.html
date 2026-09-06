@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Tech Store</h1>
+            <p>Protótipo visual do sistema de gerenciamento</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="resumo">
+            <div class="card">
+                <span>Produtos</span>
+                <strong id="totalProdutos">0</strong>
+            </div>
+            <div class="card">
+                <span>Unidades em estoque</span>
+                <strong id="totalEstoque">0</strong>
+            </div>
+            <div class="card">
+                <span>Valor do estoque</span>
+                <strong id="valorEstoque">R$ 0,00</strong>
+            </div>
+        </section>
+
+        <section class="painel">
+            <div class="titulo-painel">
+                <div>
+                    <h2>Produtos</h2>
+                    <p>Dados de demonstração usados apenas no navegador.</p>
+                </div>
+                <input type="text" id="busca" placeholder="Buscar produto...">
+            </div>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Produto</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaProdutos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="aviso">
+            <strong>Sobre esta tela:</strong>
+            <p>Esta versão é um protótipo feito com HTML, CSS e JavaScript. Ela não está conectada ao PostgreSQL nem ao programa em C++.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

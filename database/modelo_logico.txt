@@ -1,0 +1,11 @@
+Cliente(#codigo, nome, telefone)
+
+Produto(#codigo, nome, preco, quantidade_estoque)
+
+Venda(#codigo, data_venda, valor_total, @codigo_cliente)
+    codigo_cliente Referencia Cliente(codigo)
+
+ItemVenda(@codigo_venda, @codigo_produto, quantidade, valor_unitario)
+    codigo_venda Referencia Venda(codigo)
+    codigo_produto Referencia Produto(codigo)
+    Chave primaria composta: (codigo_venda, codigo_produto)
