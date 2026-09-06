@@ -20,11 +20,16 @@ struct Cliente {
     string telefone;
 };
 
+struct ItemVenda {
+    int codigoProduto;
+    int quantidade;
+    float valorUnitario;
+};
+
 struct Venda {
     int codigo;
     int codigoCliente;
-    int codigoProduto;
-    int quantidade;
+    vector<ItemVenda> itens;
     float valorTotal;
 };
 
@@ -54,6 +59,15 @@ int buscarIndiceClientePorCodigo(int codigo) {
     return -1;
 }
 
+bool vendaJaPossuiProduto(Venda venda, int codigoProduto) {
+    for (int i = 0; i < (int)venda.itens.size(); i++) {
+        if (venda.itens[i].codigoProduto == codigoProduto) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool compararNome(Produto a, Produto b) {
     return a.nome < b.nome;
 }
@@ -81,8 +95,8 @@ void cadastrarProduto() {
     cout << "Quantidade em estoque: ";
     cin >> novoProduto.quantidade;
 
-    if (novoProduto.preco < 0 || novoProduto.quantidade < 0) {
-        cout << "Preco e quantidade nao podem ser negativos.\n";
+    if (novoProduto.nome.empty() || novoProduto.preco < 0 || novoProduto.quantidade < 0) {
+        cout << "Dados invalidos. Verifique nome, preco e quantidade.\n";
         return;
     }
 
@@ -147,6 +161,37 @@ void ordenarProdutosPorEstoque() {
     listarProdutos();
 }
 
+void reporEstoque() {
+    if (produtos.empty()) {
+        cout << "Nenhum produto cadastrado.\n";
+        return;
+    }
+
+    int codigo;
+    int quantidade;
+
+    cout << "\n--- REPOR ESTOQUE ---\n";
+    cout << "Codigo do produto: ";
+    cin >> codigo;
+
+    int indice = buscarIndiceProdutoPorCodigo(codigo);
+    if (indice == -1) {
+        cout << "Produto nao encontrado.\n";
+        return;
+    }
+
+    cout << "Quantidade a adicionar: ";
+    cin >> quantidade;
+
+    if (quantidade <= 0) {
+        cout << "A quantidade deve ser maior que zero.\n";
+        return;
+    }
+
+    produtos[indice].quantidade += quantidade;
+    cout << "Estoque atualizado. Novo estoque: " << produtos[indice].quantidade << "\n";
+}
+
 void cadastrarCliente() {
     Cliente novoCliente;
     novoCliente.codigo = (int)clientes.size() + 1;
@@ -158,6 +203,11 @@ void cadastrarCliente() {
 
     cout << "Telefone: ";
     getline(cin, novoCliente.telefone);
+
+    if (novoCliente.nome.empty()) {
+        cout << "O nome do cliente nao pode ficar vazio.\n";
+        return;
+    }
 
     clientes.push_back(novoCliente);
     cout << "Cliente cadastrado com sucesso. Codigo: " << novoCliente.codigo << "\n";
@@ -186,8 +236,6 @@ void registrarVenda() {
     }
 
     int codigoCliente;
-    int codigoProduto;
-    int quantidade;
 
     cout << "\n--- REGISTRAR VENDA ---\n";
     cout << "Codigo do cliente: ";
@@ -199,36 +247,64 @@ void registrarVenda() {
         return;
     }
 
-    cout << "Codigo do produto: ";
-    cin >> codigoProduto;
-
-    int indiceProduto = buscarIndiceProdutoPorCodigo(codigoProduto);
-    if (indiceProduto == -1) {
-        cout << "Produto nao encontrado.\n";
-        return;
-    }
-
-    cout << "Quantidade: ";
-    cin >> quantidade;
-
-    if (quantidade <= 0) {
-        cout << "A quantidade deve ser maior que zero.\n";
-        return;
-    }
-
-    if (quantidade > produtos[indiceProduto].quantidade) {
-        cout << "Estoque insuficiente.\n";
-        return;
-    }
-
     Venda novaVenda;
     novaVenda.codigo = (int)vendas.size() + 1;
     novaVenda.codigoCliente = codigoCliente;
-    novaVenda.codigoProduto = codigoProduto;
-    novaVenda.quantidade = quantidade;
-    novaVenda.valorTotal = produtos[indiceProduto].preco * quantidade;
+    novaVenda.valorTotal = 0;
 
-    produtos[indiceProduto].quantidade -= quantidade;
+    int codigoProduto;
+
+    do {
+        cout << "\nDigite o codigo do produto (0 para finalizar): ";
+        cin >> codigoProduto;
+
+        if (codigoProduto == 0) {
+            break;
+        }
+
+        int indiceProduto = buscarIndiceProdutoPorCodigo(codigoProduto);
+        if (indiceProduto == -1) {
+            cout << "Produto nao encontrado.\n";
+            continue;
+        }
+
+        if (vendaJaPossuiProduto(novaVenda, codigoProduto)) {
+            cout << "Esse produto ja foi adicionado nesta venda.\n";
+            continue;
+        }
+
+        int quantidade;
+        cout << "Quantidade: ";
+        cin >> quantidade;
+
+        if (quantidade <= 0) {
+            cout << "A quantidade deve ser maior que zero.\n";
+            continue;
+        }
+
+        if (quantidade > produtos[indiceProduto].quantidade) {
+            cout << "Estoque insuficiente. Disponivel: " << produtos[indiceProduto].quantidade << "\n";
+            continue;
+        }
+
+        ItemVenda item;
+        item.codigoProduto = codigoProduto;
+        item.quantidade = quantidade;
+        item.valorUnitario = produtos[indiceProduto].preco;
+
+        novaVenda.itens.push_back(item);
+        novaVenda.valorTotal += item.valorUnitario * item.quantidade;
+        produtos[indiceProduto].quantidade -= quantidade;
+
+        cout << "Produto adicionado a venda.\n";
+
+    } while (codigoProduto != 0);
+
+    if (novaVenda.itens.empty()) {
+        cout << "Venda cancelada: nenhum produto foi adicionado.\n";
+        return;
+    }
+
     vendas.push_back(novaVenda);
 
     cout << fixed << setprecision(2);
@@ -245,30 +321,62 @@ void listarVendas() {
 
     for (int i = 0; i < (int)vendas.size(); i++) {
         int indiceCliente = buscarIndiceClientePorCodigo(vendas[i].codigoCliente);
-        int indiceProduto = buscarIndiceProdutoPorCodigo(vendas[i].codigoProduto);
 
         cout << "Venda: " << vendas[i].codigo << "\n";
         if (indiceCliente != -1) {
             cout << "Cliente: " << clientes[indiceCliente].nome << "\n";
         }
-        if (indiceProduto != -1) {
-            cout << "Produto: " << produtos[indiceProduto].nome << "\n";
+
+        cout << "Itens:\n";
+        for (int j = 0; j < (int)vendas[i].itens.size(); j++) {
+            int indiceProduto = buscarIndiceProdutoPorCodigo(vendas[i].itens[j].codigoProduto);
+
+            if (indiceProduto != -1) {
+                cout << "  - " << produtos[indiceProduto].nome;
+                cout << " | Qtd: " << vendas[i].itens[j].quantidade;
+                cout << fixed << setprecision(2);
+                cout << " | Unitario: R$ " << vendas[i].itens[j].valorUnitario;
+                cout << "\n";
+            }
         }
-        cout << "Quantidade: " << vendas[i].quantidade << "\n";
+
         cout << fixed << setprecision(2);
         cout << "Total: R$ " << vendas[i].valorTotal << "\n";
         cout << "-------------------------\n";
     }
 }
 
+void listarEstoqueBaixo() {
+    cout << "\n--- PRODUTOS COM ESTOQUE BAIXO ---\n";
+
+    bool encontrou = false;
+
+    for (int i = 0; i < (int)produtos.size(); i++) {
+        if (produtos[i].quantidade < 10) {
+            cout << produtos[i].codigo << " - " << produtos[i].nome;
+            cout << " | Estoque: " << produtos[i].quantidade << "\n";
+            encontrou = true;
+        }
+    }
+
+    if (!encontrou) {
+        cout << "Nenhum produto com estoque abaixo de 10 unidades.\n";
+    }
+}
+
 void mostrarResumo() {
     int quantidadeTotalEstoque = 0;
+    int produtosEstoqueBaixo = 0;
     float valorTotalEstoque = 0;
     float totalVendas = 0;
 
     for (int i = 0; i < (int)produtos.size(); i++) {
         quantidadeTotalEstoque += produtos[i].quantidade;
         valorTotalEstoque += produtos[i].preco * produtos[i].quantidade;
+
+        if (produtos[i].quantidade < 10) {
+            produtosEstoqueBaixo++;
+        }
     }
 
     for (int i = 0; i < (int)vendas.size(); i++) {
@@ -280,6 +388,7 @@ void mostrarResumo() {
     cout << "Clientes cadastrados: " << clientes.size() << "\n";
     cout << "Vendas registradas: " << vendas.size() << "\n";
     cout << "Unidades em estoque: " << quantidadeTotalEstoque << "\n";
+    cout << "Produtos com estoque baixo: " << produtosEstoqueBaixo << "\n";
     cout << fixed << setprecision(2);
     cout << "Valor estimado do estoque: R$ " << valorTotalEstoque << "\n";
     cout << "Total vendido: R$ " << totalVendas << "\n";
@@ -295,11 +404,13 @@ void mostrarMenu() {
     cout << "4 - Ordenar produtos por nome\n";
     cout << "5 - Ordenar produtos por preco\n";
     cout << "6 - Ordenar produtos por estoque\n";
-    cout << "7 - Cadastrar cliente\n";
-    cout << "8 - Listar clientes\n";
-    cout << "9 - Registrar venda\n";
-    cout << "10 - Listar vendas\n";
-    cout << "11 - Mostrar resumo\n";
+    cout << "7 - Repor estoque\n";
+    cout << "8 - Cadastrar cliente\n";
+    cout << "9 - Listar clientes\n";
+    cout << "10 - Registrar venda\n";
+    cout << "11 - Listar vendas\n";
+    cout << "12 - Listar estoque baixo\n";
+    cout << "13 - Mostrar resumo\n";
     cout << "0 - Sair\n";
     cout << "Escolha: ";
 }
@@ -331,18 +442,24 @@ int main() {
                 ordenarProdutosPorEstoque();
                 break;
             case 7:
-                cadastrarCliente();
+                reporEstoque();
                 break;
             case 8:
-                listarClientes();
+                cadastrarCliente();
                 break;
             case 9:
-                registrarVenda();
+                listarClientes();
                 break;
             case 10:
-                listarVendas();
+                registrarVenda();
                 break;
             case 11:
+                listarVendas();
+                break;
+            case 12:
+                listarEstoqueBaixo();
+                break;
+            case 13:
                 mostrarResumo();
                 break;
             case 0:

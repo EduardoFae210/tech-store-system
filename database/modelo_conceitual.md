@@ -1,6 +1,6 @@
 # Modelo Conceitual
 
-O banco representa uma loja de informática com quatro entidades principais.
+O banco representa uma loja de informática com quatro entidades principais: **Cliente**, **Produto**, **Venda** e **ItemVenda**.
 
 ```text
 CLIENTE 1 -------- N VENDA
@@ -40,8 +40,8 @@ CLIENTE 1 -------- N VENDA
 
 ## Relacionamentos
 
-- Um **cliente** pode realizar várias **vendas**.
-- Uma **venda** pertence a um único **cliente**.
-- Uma **venda** pode possuir vários **produtos**.
-- Um **produto** pode aparecer em várias **vendas**.
-- A entidade **ItemVenda** resolve o relacionamento muitos-para-muitos entre Venda e Produto.
+- Um cliente pode realizar várias vendas.
+- Cada venda pertence a um único cliente.
+- Uma venda pode possuir vários produtos.
+- Um produto pode aparecer em várias vendas.
+- ItemVenda resolve o relacionamento N:N entre Venda e Produto.

@@ -1,8 +1,7 @@
 const produtos = [
     { codigo: 1, nome: "Teclado Mecanico", preco: 249.90, estoque: 10 },
-    { codigo: 2, nome: "Mouse Gamer", preco: 149.90, estoque: 15 },
-    { codigo: 3, nome: "Headset", preco: 199.90, estoque: 8 },
-    { codigo: 4, nome: "Mousepad", preco: 79.90, estoque: 20 }
+    { codigo: 2, nome: "Mouse Gamer", preco: 149.90, estoque: 13 },
+    { codigo: 3, nome: "Headset", preco: 199.90, estoque: 7 }
 ];
 
 function formatarDinheiro(valor) {
@@ -12,15 +11,21 @@ function formatarDinheiro(valor) {
 function mostrarResumo() {
     let totalEstoque = 0;
     let valorEstoque = 0;
+    let estoqueBaixo = 0;
 
     for (let i = 0; i < produtos.length; i++) {
         totalEstoque += produtos[i].estoque;
         valorEstoque += produtos[i].preco * produtos[i].estoque;
+
+        if (produtos[i].estoque < 10) {
+            estoqueBaixo++;
+        }
     }
 
     document.getElementById("totalProdutos").textContent = produtos.length;
     document.getElementById("totalEstoque").textContent = totalEstoque;
     document.getElementById("valorEstoque").textContent = formatarDinheiro(valorEstoque);
+    document.getElementById("estoqueBaixo").textContent = estoqueBaixo;
 }
 
 function mostrarProdutos(textoBusca) {

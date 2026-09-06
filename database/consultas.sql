@@ -4,6 +4,12 @@ SELECT * FROM cliente;
 -- Listar todos os produtos
 SELECT * FROM produto;
 
+-- Listar todas as vendas
+SELECT * FROM venda;
+
+-- Listar os itens cadastrados nas vendas
+SELECT * FROM item_venda;
+
 -- Buscar um produto pelo codigo
 SELECT *
 FROM produto
@@ -18,12 +24,6 @@ WHERE quantidade_estoque < 10;
 SELECT AVG(preco)
 FROM produto;
 
--- Exemplo de alteracao de estoque
-UPDATE produto
-SET quantidade_estoque = 9
-WHERE codigo = 1;
-
--- Exemplo de exclusao de um cliente
--- Execute apenas se o cliente nao estiver relacionado a uma venda.
-DELETE FROM cliente
-WHERE codigo = 2;
+-- Calcular o valor medio das vendas
+SELECT AVG(valor_total)
+FROM venda;

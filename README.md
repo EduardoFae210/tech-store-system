@@ -1,52 +1,85 @@
 # Tech Store System
 
-Projeto pessoal desenvolvido para praticar conteúdos já estudados na graduação em Ciência da Computação.
+Sistema acadêmico de gerenciamento de uma loja de informática, desenvolvido para aplicar de forma prática conteúdos estudados na graduação em Ciência da Computação.
 
-O objetivo não é usar o maior número possível de tecnologias. A proposta é reunir conceitos que eu já conheço e consigo explicar: **C++**, **modelagem de banco de dados**, **PostgreSQL/SQL**, **HTML**, **CSS**, **JavaScript** e **Git/GitHub**.
+O projeto reúne três partes independentes: uma aplicação de terminal em **C++**, a modelagem e implementação de um banco em **PostgreSQL/SQL** e um protótipo visual em **HTML, CSS e JavaScript**.
 
-## Funcionalidades da versão em C++
+## Funcionalidades
 
-- Cadastro de produtos
-- Listagem de produtos
-- Busca por código
-- Ordenação por nome
-- Ordenação por preço crescente
-- Ordenação por estoque decrescente
-- Cadastro e listagem de clientes
-- Registro de vendas
-- Atualização do estoque após a venda
-- Listagem das vendas
-- Resumo de estoque e vendas
+### Aplicação C++
 
-## Estrutura do projeto
+- cadastro e listagem de produtos;
+- busca de produto por código;
+- ordenação por nome, preço e quantidade em estoque;
+- reposição de estoque;
+- cadastro e listagem de clientes;
+- registro de vendas com vários produtos;
+- validação de estoque antes da venda;
+- atualização automática do estoque vendido;
+- listagem das vendas e seus itens;
+- identificação de produtos com estoque baixo;
+- resumo de estoque, clientes, vendas e faturamento.
+
+### Banco de dados
+
+- modelo conceitual;
+- modelo lógico;
+- modelo físico em PostgreSQL;
+- chaves primárias e estrangeiras;
+- relacionamento 1:N;
+- relacionamento N:N por meio de `ItemVenda`;
+- chave primária composta;
+- comandos `CREATE`, `INSERT`, `SELECT`, `UPDATE` e `DELETE`;
+- consultas com `WHERE` e `AVG`.
+
+### Interface web
+
+- painel com indicadores do estoque;
+- tabela de produtos;
+- campo de busca por nome;
+- cálculo do valor total do estoque;
+- indicação da quantidade de produtos com estoque baixo.
+
+## Estrutura
 
 ```text
 tech-store-system/
 ├── cpp/
 │   └── main.cpp
 ├── database/
+│   ├── README.md
 │   ├── modelo_conceitual.md
 │   ├── modelo_logico.txt
 │   ├── create_tables.sql
 │   ├── inserts.sql
 │   ├── consultas.sql
-│   └── README.md
+│   └── operacoes_dml.sql
 ├── web/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
-├── docs/
-│   ├── GUIA_PARA_ENTENDER_O_PROJETO.md
-│   └── ROTEIRO_DE_APRESENTACAO.md
+├── .gitignore
 └── README.md
 ```
 
-## Como executar o C++
+## Executando o programa em C++
 
-No terminal, dentro da pasta `cpp`:
+No terminal, entre na pasta `cpp`:
+
+```bash
+cd cpp
+```
+
+Compile:
 
 ```bash
 g++ main.cpp -o techstore
+```
+
+No Linux ou macOS:
+
+```bash
+./techstore
 ```
 
 No Windows:
@@ -55,68 +88,39 @@ No Windows:
 techstore.exe
 ```
 
-No Linux/macOS:
+> Os dados da versão em C++ ficam apenas em memória. Ao encerrar o programa, os cadastros e vendas são apagados.
 
-```bash
-./techstore
-```
+## Executando o banco no pgAdmin 4
 
-## Como testar o banco
+1. Crie um banco chamado `tech_store`.
+2. Abra o Query Tool.
+3. Execute `database/create_tables.sql`.
+4. Execute `database/inserts.sql`.
+5. Execute `database/consultas.sql`.
+6. Se quiser testar alterações e exclusões, execute individualmente os exemplos de `database/operacoes_dml.sql`.
 
-1. Abra o pgAdmin 4.
-2. Crie um banco chamado `tech_store`.
-3. Abra o Query Tool.
-4. Execute `database/create_tables.sql`.
-5. Execute `database/inserts.sql`.
-6. Teste `database/consultas.sql`.
+## Abrindo a interface web
 
-## Como abrir a interface web
+Abra `web/index.html` em um navegador.
 
-Abra o arquivo `web/index.html` no navegador.
+A interface web utiliza dados locais de demonstração. Ela não está conectada ao PostgreSQL nem ao programa em C++.
 
-### Atenção
+## Relação entre as partes
 
-A interface web é apenas um protótipo visual com dados de demonstração em JavaScript. Ela **não está conectada** ao programa C++ nem ao PostgreSQL.
+A aplicação C++ e o banco representam a mesma regra principal de negócio: clientes realizam vendas, cada venda pode possuir vários produtos e o estoque é reduzido conforme os itens vendidos.
 
-Essa decisão foi proposital para manter o projeto dentro dos conteúdos que já estudei.
+As implementações são independentes porque o objetivo desta versão é aplicar os conteúdos estudados sem adicionar uma camada de integração ainda não trabalhada no projeto.
 
-## Conceitos praticados
+## Tecnologias e conceitos praticados
 
-### C++
+**C++:** `struct`, `vector`, funções, laços, condicionais, `switch`, busca sequencial e `sort`.
 
-- `struct`
-- `vector`
-- funções
-- `for`
-- `if/else`
-- `do while`
-- `switch`
-- busca sequencial
-- ordenação com `sort`
+**Banco de dados:** modelagem conceitual, lógica e física, PostgreSQL, SQL, PK, FK e DML.
 
-### Banco de Dados
+**Web:** HTML, CSS, JavaScript, arrays, funções, eventos e manipulação do DOM.
 
-- modelo conceitual
-- modelo lógico
-- modelo físico
-- chave primária
-- chave estrangeira
-- relacionamento 1:N
-- relacionamento N:N
-- `CREATE TABLE`
-- `INSERT`
-- `SELECT`
-- `UPDATE`
-- `DELETE`
-- `AVG`
+**Versionamento:** Git e GitHub.
 
-### Web
+## Próximos passos
 
-- HTML
-- CSS
-- JavaScript básico
-- manipulação simples do conteúdo da página
-
-## Próximas melhorias
-
-Novas funcionalidades serão adicionadas conforme novos conteúdos forem estudados. A ideia é evoluir o projeto sem adicionar tecnologias que eu ainda não consiga explicar com segurança.
+O projeto será evoluído conforme novos conteúdos forem estudados, mantendo a proposta de utilizar tecnologias e conceitos que possam ser explicados e demonstrados com segurança.

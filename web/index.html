@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Store</title>
+    <title>Tech Store System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div>
-            <h1>Tech Store</h1>
-            <p>Protótipo visual do sistema de gerenciamento</p>
+            <h1>Tech Store System</h1>
+            <p>Protótipo visual do sistema de gerenciamento de uma loja de informática</p>
         </div>
     </header>
 
@@ -28,13 +28,17 @@
                 <span>Valor do estoque</span>
                 <strong id="valorEstoque">R$ 0,00</strong>
             </div>
+            <div class="card">
+                <span>Estoque baixo</span>
+                <strong id="estoqueBaixo">0</strong>
+            </div>
         </section>
 
         <section class="painel">
             <div class="titulo-painel">
                 <div>
                     <h2>Produtos</h2>
-                    <p>Dados de demonstração usados apenas no navegador.</p>
+                    <p>Os dados abaixo são uma demonstração da situação do estoque após a venda de exemplo.</p>
                 </div>
                 <input type="text" id="busca" placeholder="Buscar produto...">
             </div>
@@ -55,8 +59,8 @@
         </section>
 
         <section class="aviso">
-            <strong>Sobre esta tela:</strong>
-            <p>Esta versão é um protótipo feito com HTML, CSS e JavaScript. Ela não está conectada ao PostgreSQL nem ao programa em C++.</p>
+            <strong>Sobre esta interface</strong>
+            <p>Este protótipo foi desenvolvido com HTML, CSS e JavaScript. Os dados são locais e não existe integração com o programa C++ ou com o PostgreSQL nesta versão.</p>
         </section>
     </main>
 
