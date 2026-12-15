@@ -1,0 +1,16 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar com avisos tratados como erro
+        run: g++ -std=c++17 -Wall -Wextra -pedantic -Werror cpp/main.cpp -o tech-store
+      - name: Teste de fumaça (abre o menu e sai com a opção 0)
+        run: printf '0\n' | timeout 10 ./tech-store

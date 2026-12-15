@@ -1,5 +1,7 @@
 # Tech Store System
 
+[![Build](https://github.com/EduardoFae210/tech-store-system/actions/workflows/build.yml/badge.svg)](https://github.com/EduardoFae210/tech-store-system/actions/workflows/build.yml) ![C++17](https://img.shields.io/badge/C%2B%2B-17-0a0a0b?logo=cplusplus&logoColor=7ee2b8)
+
 Sistema acadêmico de gerenciamento de uma loja de informática, desenvolvido para aplicar de forma prática conteúdos estudados na graduação em Ciência da Computação.
 
 O projeto reúne três partes independentes: uma aplicação de terminal em **C++**, a modelagem e implementação de um banco em **PostgreSQL/SQL** e um protótipo visual em **HTML, CSS e JavaScript**.
